@@ -1,0 +1,1 @@
+2026-07-06 更新：AI INFO 24h 洞见已生成并推送到insights/2026-07-06-ai-info.md
