@@ -1,0 +1,22 @@
+name: Daily A-Share Analysis
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # UTC 2:00, HKT 10:00
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Run analysis
+        run: python main.py
+        env:
+          OKX_API_KEY: ${{ secrets.OKX_API_KEY }}
+          # Add other secrets
